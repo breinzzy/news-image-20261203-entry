@@ -35,9 +35,9 @@
 // The 300px check passed for what matters: hero, both leads and the numbers
 // strip (5,366 / +3.7°C / $92.11 / 4 / $56,344) are legible at 300px;
 // also-on stays a blur by design (supplementary).
-// the program copies it to /output/entry.png. The gate takes a whole PNG
-// of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly
-// the bytes copied.
+// The program below copies entry.png to /output/entry.png (or
+// $MAKEFUN_OUTPUT_DIR). The gate takes a whole PNG of at most 1 MiB and
+// 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
 //
 import { copyFileSync } from 'node:fs';
 import { join } from 'node:path';
