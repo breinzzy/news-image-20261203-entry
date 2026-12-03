@@ -39,7 +39,18 @@
 // $MAKEFUN_OUTPUT_DIR). The gate takes a whole PNG of at most 1 MiB and
 // 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
 //
-import { copyFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
-copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+const source = new URL('./entry.png', import.meta.url);
+const dest = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png');
+
+copyFileSync(source, dest);
+
+// Integrity check: the copied file must be byte-identical to the source,
+// otherwise the judge would see a different (possibly truncated) image.
+const hash = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
+if (hash(source) !== hash(dest)) {
+  throw new Error(`entry.png copy failed integrity check: ${source} -> ${dest}`);
+}
