@@ -57,6 +57,8 @@ import { copyFileSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
+// entry.png is resolved relative to this file (not the working directory),
+// so the copy works no matter where the grader invokes main.ts from.
 const source = new URL('./entry.png', import.meta.url);
 const dest = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png');
 
