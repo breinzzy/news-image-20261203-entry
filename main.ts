@@ -56,6 +56,8 @@ copyFileSync(source, dest);
 
 // Integrity check: the copied file must be byte-identical to the source,
 // otherwise the judge would see a different (possibly truncated) image.
+// (sha256 over the full file bytes, source vs dest — a mismatch aborts
+// the run instead of silently grading a corrupted copy.)
 const hash = (path) => createHash('sha256').update(readFileSync(path)).digest('hex');
 if (hash(source) !== hash(dest)) {
   throw new Error(`entry.png copy failed integrity check: ${source} -> ${dest}`);
